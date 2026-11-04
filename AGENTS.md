@@ -23,3 +23,18 @@
 - File intake watches only the configured folder, uses a stable-file guard and SHA-256 dedupe, and never deletes the source by default.
 - Test on Windows with Release build and win-x64 self-contained publish. Run the named regression gates and inspect the final UI in Arabic and English.
 - Do not declare release PASS until installation, owner data, shortcuts, clean package, privacy scan, regression, and Taste Pass all have evidence.
+
+## Graphify — bounded source navigation
+
+This repository has a **local-only** code graph at `graphify-out/graph.json`. It was built by Graphify OSS 0.9.102 from `source/` with `--code-only --no-cluster`; it contains AST-derived code relationships only (no docs, customer data, or model-generated semantic extraction). Graphify is a navigation index, not source authority.
+
+Use **GRAPH-FIRST WHEN VALID / SOURCE-VERIFIED ALWAYS** for structural or cross-file impact questions:
+
+- If `graphify-out/graph.json` is missing, fall back to targeted source search. Do not silently build a graph during an unrelated small task.
+- Run Graphify with `uv tool run --from graphifyy==0.9.102 graphify ...` (for example, `uv tool run --from graphifyy==0.9.102 graphify path "<source>" "<target>"`). Check that `graphify-out/graph.json` exists before querying. If Codex execution policy blocks the process or uv cache, use source directly and report that Graphify could not run in that session.
+- Before relying on the graph after a source change, rebuild from the repository root with `uv tool run --from graphifyy==0.9.102 graphify extract source --code-only --no-cluster --force --out .`. This scans only `source/`, skips images and documents, uses local AST extraction, and makes no semantic/model calls. If this command fails, use source directly and report the graph as stale/unavailable.
+- For a focused graph query, use `uv tool run --from graphifyy==0.9.102 graphify query "<specific structural question>" --depth 1 --budget 800`; for a relationship use `uv tool run --from graphifyy==0.9.102 graphify path "<symbol or file>" "<symbol or file>"`. Keep queries bounded.
+- Read the exact cited source files and lines before making a code change. Graph edges marked `INFERRED` are hypotheses until confirmed in source. The graph never proves runtime behavior or test correctness.
+- After changing code, run the same code-only extraction command above and sanity-check the affected node/path. If extraction is unavailable, mark the graph stale and rely on source until it is rebuilt.
+- `graphify-out/` is ignored and must remain local. Do not stage, commit, push, upload, or otherwise share graph output, caches, reports, or source-derived graph data.
+- Use the installed `$graphify` skill when explicitly requested or when its query workflow materially helps; do not run its broad semantic/document pipeline for this code-only pilot. Codex does not require Graphify hooks; do not add the `graphify hook-check` no-op hook.

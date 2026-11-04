@@ -1,4 +1,5 @@
 # Build outputs
+graphify-out/
 source/bin/
 source/obj/
 **/*.user

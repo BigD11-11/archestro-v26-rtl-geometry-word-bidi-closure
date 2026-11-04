@@ -9,3 +9,9 @@ The V30 / Customer 1.2.0 implementation, clean package, owner upgrade, and QA ar
 - No further migration or package rewrite is authorized by this handoff. Future work should start from the release branch and follow `VERSION.md`.
 
 See the acceptance limits in the final report before claiming live cloud or physical Drive validation.
+
+## Developer navigation pilot (separate, non-product branch)
+
+An isolated branch `codex/graphify-oss-pilot-20261104` was created from the V30 delivery commit `12b5269173a70f56057bb1095e8817f98b6bee57`. Graphify OSS 0.9.102 built a local-only code graph from `source/` (76 code files; 1,986 nodes; 4,868 edges; code-only, no clustering). The ignored graph output is not part of Git. Product source and customer data were not changed.
+
+Project `AGENTS.md` documents bounded graph navigation, source verification, local rebuild, and source fallback. Graphify works from the host PowerShell, but fresh `codex exec` sessions cannot launch the Graphify/uv executables in this Windows environment (Access denied/cache initialization failure); actual in-session graph use is therefore **not proven**. The source fallback was verified. Do not treat this pilot as a released product change.
