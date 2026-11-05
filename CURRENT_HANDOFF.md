@@ -71,10 +71,36 @@ Project `AGENTS.md` documents source-first navigation and optional Graphify. Clo
 - `source path activity` is the distinct `.cs` paths surfaced in source-search/read command outputs; A includes `rg` hits, not strictly OS file-open counts. Treat it as a proxy, not exact file reads. Wall time includes Codex startup.
 - Project `.codex/config.toml` is intentionally local/ignored because it contains absolute host paths; only the query tool is enabled. No graph, source code, customer or Golden data was changed or uploaded.
 
-## Competitive local code-tool review (2026-11-05)
+## Competitive local code-tool review — pre-execution snapshot (superseded below)
 
 - Preflight refs: pilot branch `codex/graphify-oss-pilot-20261104`, HEAD `b79ee22a00a6c5c42f904b910d462a5b8dda6e02`; benchmark source SHA `b5b19cde403b70a1848467b03d4f6172ebf709ef`; existing local Graphify code graph SHA-256 remains `A0699047E3DF028E6F051BD9036B472663A62D82FB5A14A3D000F944B3AC273A`.
 - Host inventory: Graphify and graphify-mcp are already installed in the existing uv tool environment at 0.9.102; CodeGraph, Serena and Repowise are not installed/observed. Python 3.14.6, uv 0.11.29, Node 24.16.0, npm 11.13.0, and Codex CLI 0.160.1 were observed. The prior Graphify benchmark used Codex 0.166.0-alpha.5.1.
 - Official source review: the requested `StarQuant/codegraph-mcp` is a fork and has no published releases; its README points to canonical `colbymchenry/codegraph`, whose latest reviewed release is v1.6.2 / MIT and documents Windows and Codex MCP support. Its telemetry is opt-out; `DO_NOT_TRACK=1` also disables update checks. Serena's latest reviewed release is v2.1.0; its app is GPL-3.0-or-later and documents a usage-reporting opt-out. Repowise's local mode was reviewed but no need to add its wider provider/telemetry setup was found. See official sources in the central Application Tool Capability Registry.
 - No additional tool was installed or registered, and no graph/index was built or changed. The requested four-method, 12-run comparison is **NOT RUN** because this host lacks a supported independent fresh Codex session path for exposing new MCP tools and matched telemetry; the previously observed nested Windows Sandbox route returns `Could not find home directory`. Repeating it would violate the no-repeat constraint. No claim of competitor accuracy or savings is made.
 - Pilot decision remains unchanged: Graphify MCP/direct CLI are proven and optional in this pilot only; previous matched Graphify measurement showed 0.83% apparent aggregate token reduction with high per-task variance; source search remains default. No product source, Golden state, owner data or graph was changed.
+
+## Competitive local code-tool execution (2026-11-05)
+
+- **Preflight/source:** pilot branch `codex/graphify-oss-pilot-20261104`, starting HEAD `0c6595ea6db5c6efb9bb11287871f4cbb81e0bf0`; `source/` tree SHA `fff43f33fdc558b8a6609f50315bbd4c9c33d615`; existing local Graphify graph SHA-256 `A0699047E3DF028E6F051BD9036B472663A62D82FB5A14A3D000F944B3AC273A`.
+- **Matched environment:** 12 fresh ephemeral standalone Codex sessions, all on CLI `0.166.0-alpha.5.1`, `gpt-6-luna`, low reasoning, read-only sandbox, same source SHA and one narrow architecture question per task. A = source search; B = existing Graphify MCP; C = isolated CodeGraph MCP; D = isolated Serena MCP. No nested Codex inside AppContainer, Administrator, Cloud, global Codex config edit, or persistent CodeGraph/Serena MCP registration.
+- CodeGraph `@colbymchenry/codegraph` 1.6.2 (MIT) was installed only under ignored local pilot tooling, with `DO_NOT_TRACK=1` and `CODEGRAPH_NO_DOWNLOAD=1`; its separate local index covered 65 code files (1,886 nodes / 4,772 edges; build ~13.68 s). Serena `serena-agent` 2.1.0 (GPL-3.0-or-later) was installed in a separate workspace-local tool directory with `SERENA_USAGE_REPORTING=false`. No Serena code was merged. Graphify remained installed at 0.9.102; its graph was not rebuilt.
+- Per-task token telemetry is `input / cached input / output / total`; cached input is included in input.
+
+| Task / method | Input / cached / output / total | Wall seconds | Tool events | Accuracy |
+|---|---:|---:|---:|---|
+| T1 Source Search | 126,197 / 93,952 / 836 / 127,033 | ~34.9 | exact count not retained | PASS |
+| T1 Graphify | 101,164 / 88,960 / 702 / 101,866 | 28.75 | 2 graph queries | PASS |
+| T1 CodeGraph | 91,484 / 69,376 / 1,087 / 92,571 | ~25 | 2 graph queries | PASS |
+| T1 Serena | 399,541 / 361,600 / 1,590 / 401,131 | ~62 | multiple; exact count not retained | PASS |
+| T2 Source Search | 80,974 / 64,256 / 870 / 81,844 | 35.57 | 3 | PASS |
+| T2 Graphify | 185,530 / 163,328 / 1,438 / 186,968 | 59.48 | 6 | PASS |
+| T2 CodeGraph | 166,923 / 137,472 / 810 / 167,733 | 33.20 | 4 | PARTIAL: omitted the exact DOCX assertions requested |
+| T2 Serena | 156,224 / 129,152 / 743 / 156,967 | 38.31 | 5 | PASS |
+| T3 Source Search | 97,680 / 73,216 / 881 / 98,561 | 34.32 | 3 | PASS |
+| T3 Graphify | 134,216 / 116,096 / 1,019 / 135,235 | 43.93 | 4 | PASS |
+| T3 CodeGraph | 165,002 / 137,984 / 733 / 165,735 | 33.12 | 4 | PASS |
+| T3 Serena | 124,689 / 112,768 / 546 / 125,235 | 27.38 | 5 | PASS |
+
+- Totals across the three samples: Source Search **307,438**; Graphify **424,069**; CodeGraph **426,039**; Serena **683,333**. Relative to Source Search, observed total tokens were Graphify **+37.9%**, CodeGraph **+38.6%**, Serena **+122.3%**. This is a 3-task pilot, not a universal estimate. There are no reliable OS-level file-open counts; JSON command/MCP event counts are not file-read counts.
+- Startup/index cost: Graphify startup was previously measured at ~5.46 s; its existing graph build cost was sunk. CodeGraph's separate local index build took ~13.68 s. Serena MCP startup/indexing was not separated from Codex wall time. All wall times include Codex startup; T1 wall time and source/Serena T1 tool-event counts are approximate/not reconstructed from a saved event receipt.
+- **Decision:** direct Source Search remains default. Keep Graphify optional for structural multi-hop questions when the graph is current; no consistent token/time benefit was shown, and cross-project rollout is not justified. CodeGraph and Serena remain evaluation-only, not adopted project integrations. No product source, customer, Golden, or released files were changed.
