@@ -1,5 +1,24 @@
 # AGENTS.md
 
+## 2026-12-04 — ACTIVE OWNER ONE TERA / D-DRIVE CONTINUITY OVERRIDE (DOCS ONLY)
+
+This section supersedes the older pre-release wording below: **1.2.0/V30 is already an accepted CUSTOMER_RELEASE_PASS**, source implementation commit `17f159d627df18c38b60f83cdf79d0a8b17f34d9`; it is **NOT** evidence that the current `DESKTOP-35H391D\lenovo` install is V30. Last verified owner host install is **V25**. Do not edit immutable V29/V30 release artifacts or ship a new build merely to consolidate files.
+
+Authoritative owner current truth: `BigD11-11/mohammed-personal-os` branch `codex/v28-owner-run-integration-20261005`, `80_PROJECTS_AND_PRODUCTS/ARCHESTRO_MEETING_VAULT/TECHNICAL_REFERENCE/MASTER_PRODUCT_ARCHITECTURE_HISTORY_AND_REUSE_BOOK.md` FIRST section `2026-12-04 — ONE TERA Meeting Vault final cleanup plan`, and adjacent `PROJECT_STATUS.md` + `CURRENT_HANDOFF.md`. Master controls are `ONE_TERA_EXECUTION_PLAN.md` on `codex/dannial-source-review-20261014` and Issue #14.
+
+**Mandatory each new worker:**
+1. Read this AGENTS, the current product Book/current-state, `mohammed-live-os/00_CONTROL/UNIVERSAL_CONTINUITY_LEARNING_AND_EXECUTION_BINDING_V1.md`, `mohammed-system-learning/08_APPLICATION_ENGINEERING/APPLICATION_KNOWLEDGE_FRONT_DOOR.md`, `.../MOHAMMED_APPLICATION_PRODUCT_DEFAULTS.md`, and `mohammed-system-learning/00_CONTROL/GLOBAL_QA_TEMP_ARTIFACT_LIFECYCLE_AND_DISK_RETENTION_CONTRACT_V1.md` section 2026-12-04. For scripts also read `mohammed-system-learning/00_CONTROL/SCRIPTING_RUNTIME_CONTRACT.md`.
+2. Independently establish `PREFLIGHT_PASS` with exact source commit, last-known installed EXE hash, actual owner DB/audio/models, current configured paths, protected backup, repo dirty/untracked history, and D target existence before any mutation. Missing facts are `NEEDS_RECOVERY`, never invented PASS.
+3. **One selected product, source and logical owner-data authority; D for relocatable local storage**. Reuse *verified existing* approved D destination; do not create a new dated full source/runtime/QA copy; no in-place database/WAL overlay or cross-profile owner data merge. Preserve Windows-required shortcuts/current-user DPAPI and shared dependencies as narrow exceptions. Source QA PASS is not host D deployment PASS.
+4. The current task is **READ_ONLY_PLANNING**: no C/D delete, move, copy, compression, V25→V30 installation or QA rerun. CHAT06-R owns Migration descendants, CHAT05-R Habitat, CHAT08-R sole C deletion, CHAT09-R sole D; only master-approved exact paths may be retired. Current V25 live app+private owner data and D independent V25 data recovery are protected. Two C migration file *contents* are SHA-identical and qualified for CH06 parent review, not native delete permission.
+5. Future approved build/runner work: declare `QA_RUN_ID`, `QA_TEMP_ROOT=NONE` or ONE scoped isolated disposable root, max size, owning process, reuse of existing models/deps, required retained concise evidence, and teardown both on success and failure. No persistent test clones, cloned HOME/venv/node_modules/models or multiple FINAL packages. After a material test verify `QA_TEMP_CLEANUP`, `QA_LEFTOVERS`, `QA_RECLAIMED_BYTES`, `QA_RETENTION_EXCEPTION`; include **mechanical runner cleanup postcondition** when a runner is authorized (documentation alone does NOT enforce teardown). No need to re-run accepted V30 Golden QA absent actual dependency/runtime change.
+6. BATCH A read-only authority/one-keeper; B owner-authorized minimal migration to *existing* D target and verified rollback; C targeted runtime/data/UX/restart and independent restore acceptance; D exact-path approved retirement, empty/temp hygiene then source and state GitHub CAS + remote read-back. No unapproved cloud upload of owner data.
+7. Current local V30 final 3.76GB package **NOT FOUND** in bounded known owner host paths; do not infer the 5MB source ZIP reproduces the packaged full model by itself. The final owner target V30 and current host V25 remain separate until independently proved cutover.
+
+QA_RUN_ID=NONE; QA_TEMP_ROOT=NONE; QA_TEMP_CLEANUP=NOT_APPLICABLE_PLANNING_ONLY; QA_LEFTOVERS=HISTORICAL_UNRETIRED; QA_RECLAIMED_BYTES=0; QA_RETENTION_EXCEPTION=verified release and private restore only.
+
+
+
 ## Product authority
 
 - Accepted CustomerVersion 1.1.0 / V29 is immutable; do not replace or rewrite its package, report, hashes, or release history.
