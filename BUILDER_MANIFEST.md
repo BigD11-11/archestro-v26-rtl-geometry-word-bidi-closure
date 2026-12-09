@@ -80,3 +80,11 @@ On Lenovo, .NET SDK 10.0.405 is installed, but its NuGet cache contains SQLite 1
 ### Bounded V25 package-root follow-up
 
 Exact-name searches of the two already-present Lenovo V25 owner-run roots (`ARCHESTRO_V25_RTL_FUNCTIONAL_CLOSURE_OWNER_RUN_ONE_GO_2026-10-04` and `...RESUME_R1...`) found no `ArchestroTranscriptionBridge.exe`, `Buzz.exe`, `whisper-cli.exe`, `whisper.dll`, `ggml-large-v3-turbo-q5_0.bin`, or additional Qwen model path. This does not prove absence elsewhere; it closes only these two known candidate roots. Native-whisper package recovery remains `NEEDS_RECOVERY`.
+
+## 2026-12-09 — Production D binding and persisted-path migration boundary
+
+Read-only review at source branch head ce0ef047ffce06303e2d04494cfd61d8f8d9f744 confirms the accepted V30 implementation has no production data-root option; AppPaths.Root defaults to %Documents%\Archestro Meeting Vault and only honors QA-named ARCHESTRO_QA_DATA_ROOT. The QA override is not a production owner-data binding.
+
+The source also persists meeting file locations (FolderPath, RecordingPath, AudioPath, TranscriptPath, SrtPath) in SQLite, and persists configurable InboxPath plus direct/faster Whisper worker/model paths in AppSettings. Therefore a future version-scoped V30 D-root source change alone is insufficient: any approved copy-first migration must rebase and validate only the D copy's paths that point inside the moved tree, and explicitly retain or resolve configured external paths. V25's shared Documents root must remain on C. This is a source-derived migration constraint, not an implemented or accepted feature.
+
+No source code, source checkout, build, install, data or QA was changed. BUILDER_MANIFEST=PARTIAL / NEEDS_RECOVERY; package/build/native inputs and rollback gates remain unresolved. PRODUCT_MUTATION_PREFLIGHT=HOLD; QA_RUN_ID=NONE; QA_TEMP_ROOT=NONE; QA_TEMP_CLEANUP=NOT_APPLICABLE_READ_ONLY; QA_LEFTOVERS=NONE_NEW; QA_RECLAIMED_BYTES=0.
