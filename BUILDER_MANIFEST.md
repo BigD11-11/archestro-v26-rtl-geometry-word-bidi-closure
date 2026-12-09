@@ -26,11 +26,11 @@ Updated: 2026-12-09. Owner: MOHAMMED_PERSONAL_PROJECT. No source-code, runtime, 
 
 | Field | State |
 |---|---|
-| Exact solution/project file(s) and build invocation | **NEEDS_RECOVERY** — resolve from accepted source commit and release report, do not invent |
-| Toolchain SDK global.json / external native tool versions | **NEEDS_RECOVERY** |
-| Model/runtime input SHA and license manifest for clean offline 90-file package | **PARTIAL** — Qwen SHA current V25 known; full V30 publish inputs / model provenance not certified |
+| Exact solution/project file(s) and build invocation | **PARTIAL** — `source/Archestro.MeetingVault.csproj` is identified and a source-derived `dotnet publish` candidate is recorded below; exact historical invocation and 90-file package-staging/ZIP steps remain **NEEDS_RECOVERY** |
+| Toolchain SDK global.json / external native tool versions | **PARTIAL** — Lenovo has .NET SDK 10.0.405; no accepted-release SDK pin/provenance or complete external native tool version manifest |
+| Model/runtime input SHA and license manifest for clean offline 90-file package | **PARTIAL** — Lenovo V25 Qwen candidate hash verified; accepted V30 package entry hash unknown; native-whisper bridge/model/runtime provenance **NEEDS_RECOVERY** |
 | Package installer commands, deterministic outputs, signing/license/privacy | **NEEDS_RECOVERY** |
-| One existing canonical D source checkout, .git / untracked / ignored/unpushed files | **NEEDS_RECOVERY** |
+| One existing canonical D source checkout, .git / untracked / ignored/unpushed files | **NEEDS_RECOVERY** — none found in bounded Lenovo D work or Documents\\Codex source probes; staged V25 1.4.0 snapshots have no `.git` and are not V30 |
 | One existing approved D runtime+data destination and migrated bindings | **NEEDS_RECOVERY / NOT DEPLOYED** |
 | Automated QA root ownership and teardown in approved runnable | **NEEDS_RECOVERY** — policy enforced only once code is changed/tested, not by this document |
 
@@ -64,3 +64,6 @@ V30 native-whisper source requires `ArchestroTranscriptionBridge.exe` plus `mode
 Targeted Lenovo D inventory found only `BLACK_HOLE_FINAL_CLOSEOUT`, `BLACK_HOLE_V0_4`, `KNOWLEDGE_OS` directly under `D:\\ARCHESTRO_WORK`, and `BLACK_HOLE` under `D:\\ARCHESTRO_APPS`; the Meeting Vault source/runtime/data children remain absent. Exact project-file search in bounded `D:\\ARCHESTRO_WORK` and `C:\\Users\\lenovo\\Documents\\Codex` returned none. D parents exist but no approved MV child destination is established. Current C V25 app, profile and owner data remain the live fallback anchor; D's verified recovery remains DATA ONLY, and a standalone full V25 app/profile/DPAPI restore set is not proved. Do not read/copy settings or meeting data or treat additive V30 migrations as proof of V25 downgrade compatibility.
 
 `D_BINDING_STATUS=HOLD_NO_SUPPORTED_PRODUCTION_BINDING`; proposed version-scoped `--data-root` support is a future source-controlled change only. It would isolate V30's D path from the old V25 Documents path; it requires a new build and targeted acceptance. The QA-named `ARCHESTRO_QA_DATA_ROOT` and shared Documents Junction remain rejected for production.
+## 2026-12-09 — Existing Lenovo V25 source snapshots are not V30 source
+
+Two already-existing staged source snapshots were found in bounded Archestro V25 Downloads candidates: `ARCHESTRO_V25_RTL_FUNCTIONAL_CLOSURE_OWNER_RUN_ONE_GO_2026-10-04` and `ARCHESTRO_V25_RTL_FUNCTIONAL_CLOSURE_OWNER_RUN_RESUME_R1_2026-10-04`. Each contains `src/Archestro.MeetingVault/Archestro.MeetingVault.csproj` (1,894 bytes), version `1.4.0`, target `net10.0-windows`, RID `win-x64`, and neither staged root has `.git`. Treat these as historical V25 source candidates only; they do not establish the current installed EXE's exact source commit, a dirty/untracked Git state, or V30 build input. No source files were modified and no build was run.
