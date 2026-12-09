@@ -104,3 +104,11 @@ Metadata/path-only search of all 150 branch heads in BigD11-11/mohammed-personal
 Recursive Git tree path review of all branches in four adjacent accessible repositories also returned no exact target paths: mohammed-system-learning (13 branches), mohammed-live-os (14), mohammed-work-os (10), archestro-agent-os-runtime (1); none of the returned trees was marked truncated. The already completed all-ref review of this source repository likewise found no accepted package path. This is limited to these inspected GitHub repositories/refs; it does not establish absence in other accounts, storage or offline media.
 
 Build and payload recovery remain open: BUILDER_MANIFEST=PARTIAL / NEEDS_RECOVERY; exact accepted package and full native/model provenance remain unresolved. No source code, build, runtime, owner data or QA artifacts were changed.
+
+## 2026-12-09 — Lenovo V25 rollback evidence boundary
+
+Read-only Lenovo metadata confirmed the actual Downloads known folder is `C:\Users\lenovo\Downloads`. The two named V25 owner-run ZIPs are 72,643 bytes each and contain no `project.assets.json`; they are not V25 build or app recovery inputs.
+
+The existing D archive `V25_OWNER_DATA_CONSISTENT_RECOVERY_20261202.zip` is a 988-entry archive with a single `data/` root (987 entries), and its receipt records `V25_OWNER_DATA_ISOLATED_RESTORE_PASS`. Metadata-only listing shows one historical V13.8 executable nested under an `INSTALLED_PREVIOUS_BACKUP` path plus old ReleaseSetup_Source `project.assets.json`/runtimeconfig evidence. It is not a standalone V25 install/profile/DPAPI recovery, nor evidence of the V30 build graph. Nothing was extracted or executed; no meeting data/database content was read. Keep current C V25 and its profile/data as the fallback.
+
+No current Meeting Vault runtime was identified in the bounded D application/data roots at the proposed `D:\ARCHESTRO_APPS\MEETING_VAULT` target. No target directory was created. Accepted V30 package/build/native recovery remains `PARTIAL / NEEDS_RECOVERY`; `PRODUCT_MUTATION_PREFLIGHT=HOLD`, B/C/D gated, and no test/QA was run.
