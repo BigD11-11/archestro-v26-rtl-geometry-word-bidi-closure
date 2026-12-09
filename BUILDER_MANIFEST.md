@@ -88,3 +88,11 @@ Read-only review at source branch head ce0ef047ffce06303e2d04494cfd61d8f8d9f744 
 The source also persists meeting file locations (FolderPath, RecordingPath, AudioPath, TranscriptPath, SrtPath) in SQLite, and persists configurable InboxPath plus direct/faster Whisper worker/model paths in AppSettings. Therefore a future version-scoped V30 D-root source change alone is insufficient: any approved copy-first migration must rebase and validate only the D copy's paths that point inside the moved tree, and explicitly retain or resolve configured external paths. V25's shared Documents root must remain on C. This is a source-derived migration constraint, not an implemented or accepted feature.
 
 No source code, source checkout, build, install, data or QA was changed. BUILDER_MANIFEST=PARTIAL / NEEDS_RECOVERY; package/build/native inputs and rollback gates remain unresolved. PRODUCT_MUTATION_PREFLIGHT=HOLD; QA_RUN_ID=NONE; QA_TEMP_ROOT=NONE; QA_TEMP_CLEANUP=NOT_APPLICABLE_READ_ONLY; QA_LEFTOVERS=NONE_NEW; QA_RECLAIMED_BYTES=0.
+
+## 2026-12-09 — Fail-closed startup requirement for a D data root
+
+Read-only review of accepted implementation source confirms App.OnStartup calls AppPaths.Ensure() before normal startup routing, and Ensure creates directories. MeetingRepository construction calls Ensure and then Initialize(), which opens SQLite in WAL mode, creates or updates schema, and seeds categories. Adding a production root argument by itself could therefore initialize an empty database at a missing or mispointed D path.
+
+A future V30-only root change must fail closed before directory or repository initialization until the copied D database and migration state are verified. Combine this with the already-recorded copy-only path rebase requirements for MeetingRecord and AppSettings. Actual owner DB/settings values remain unread and must be validated only within an authorized migration acceptance. No implementation, build, install, owner-data operation, or QA was performed.
+
+BUILDER_MANIFEST=PARTIAL / NEEDS_RECOVERY; PRODUCT_MUTATION_PREFLIGHT=HOLD; QA_RUN_ID=NONE; QA_TEMP_ROOT=NONE; QA_TEMP_CLEANUP=NOT_APPLICABLE_READ_ONLY; QA_LEFTOVERS=NONE_NEW; QA_RECLAIMED_BYTES=0.
