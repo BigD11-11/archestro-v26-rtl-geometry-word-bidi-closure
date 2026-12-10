@@ -69,6 +69,10 @@ public static class ProcessService
                 "Buzz.exe",
                 StringComparison.OrdinalIgnoreCase);
 
+        var nativeEngineName = Path.GetFileName(exe);
+        var isNativeWhisperCli = nativeEngineName.Equals("whisper-cli.exe", StringComparison.OrdinalIgnoreCase);
+        var isNativeWhisperBridge = nativeEngineName.Equals("ArchestroTranscriptionBridge.exe", StringComparison.OrdinalIgnoreCase);
+
         var isDirectWhisper =
             Path.GetFileName(exe).Equals(
                 "python.exe",
@@ -87,7 +91,7 @@ public static class ProcessService
                     "faster_whisper_worker.py",
                     StringComparison.OrdinalIgnoreCase));
 
-        var isTranscriptionEngine = isBuzz || isDirectWhisper || isFasterWhisper;
+        var isTranscriptionEngine = isBuzz || isNativeWhisperCli || isNativeWhisperBridge || isDirectWhisper || isFasterWhisper;
 
         if (isTranscriptionEngine)
         {
@@ -111,7 +115,7 @@ public static class ProcessService
 
         p.OutputDataReceived += (_, e) =>
         {
-            if (e.Data is not null)
+            if (e.Data is not null && !isNativeWhisperCli)
                 stdout.AppendLine(e.Data);
         };
 

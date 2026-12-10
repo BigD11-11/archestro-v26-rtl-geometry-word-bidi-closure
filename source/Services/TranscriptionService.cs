@@ -745,6 +745,10 @@ public sealed class TranscriptionService
                 "direct-whisper",
                 StringComparison.OrdinalIgnoreCase);
 
+        var nativeWhisperCli =
+            _settings.TranscriptionEngine.Equals("native-whisper", StringComparison.OrdinalIgnoreCase) &&
+            NativeWhisperCliService.IsWhisperCli(_settings.BuzzExe);
+
         if (fasterEngine)
         {
             executable = _settings.DirectWhisperPythonExe;
@@ -788,6 +792,17 @@ public sealed class TranscriptionService
                 args.Add("--prompt");
                 args.Add(prompt);
             }
+        }
+        else if (nativeWhisperCli)
+        {
+            executable = _settings.BuzzExe;
+            engineLabel = "Whisper.cpp Native";
+            var runtimeRoot = SystemQaService.ResolveNativeRuntimeRoot(executable);
+            var outputPrefix = Path.Combine(outputDirectory,
+                "native-whisper-" + DateTimeOffset.UtcNow.ToString("yyyyMMddTHHmmssfffZ") + "-" + Guid.NewGuid().ToString("N"));
+            args = NativeWhisperCliService.BuildArguments(
+                runtimeRoot, meeting.AudioPath, outputPrefix, language, prompt,
+                Math.Clamp(BackgroundTranscriptionRuntime.MaxCpuThreads, 1, 8), writeText: true, writeSrt: true);
         }
         else if (directEngine)
         {
@@ -955,8 +970,8 @@ public sealed class TranscriptionService
         var note = success
             ? "PASS: usable transcript output discovered."
             : run.ExitCode != 0
-                ? $"FAIL: Buzz returned exit code {run.ExitCode}."
-                : "FAIL: Buzz returned exit code 0 but no usable TXT/SRT output was discovered after the grace period.";
+                ? $"FAIL: {engineLabel} returned exit code {run.ExitCode}."
+                : $"FAIL: {engineLabel} returned exit code 0 but no usable TXT/SRT output was discovered after the grace period.";
 
         await WritePassDiagnosticAsync(
             diagnostic,

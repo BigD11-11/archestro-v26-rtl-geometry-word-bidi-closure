@@ -17,12 +17,14 @@ public static class SystemQaService
         };
     }
 
-    public static string ResolveNativeRuntimeRoot(string bridgePath)
+    public static string ResolveNativeRuntimeRoot(string configuredEnginePath)
     {
-        if (string.IsNullOrWhiteSpace(bridgePath) || !File.Exists(bridgePath) ||
-            !Path.GetFileName(bridgePath).Equals("ArchestroTranscriptionBridge.exe", StringComparison.OrdinalIgnoreCase))
-            throw new FileNotFoundException("Native Whisper bridge is missing or has the wrong identity.", bridgePath);
-        var directory = new DirectoryInfo(Path.GetDirectoryName(bridgePath)!);
+        var fileName = Path.GetFileName(configuredEnginePath ?? "");
+        if (string.IsNullOrWhiteSpace(configuredEnginePath) || !File.Exists(configuredEnginePath) ||
+            !(fileName.Equals("ArchestroTranscriptionBridge.exe", StringComparison.OrdinalIgnoreCase) ||
+              fileName.Equals("whisper-cli.exe", StringComparison.OrdinalIgnoreCase)))
+            throw new FileNotFoundException("Native Whisper bridge or CLI is missing or has the wrong identity.", configuredEnginePath);
+        var directory = new DirectoryInfo(Path.GetDirectoryName(configuredEnginePath)!);
         for (var depth = 0; directory is not null && depth < 6; depth++, directory = directory.Parent)
         {
             var model = Path.Combine(directory.FullName, "models", "ggml-large-v3-turbo-q5_0.bin");
@@ -31,7 +33,7 @@ public static class SystemQaService
                 File.Exists(Path.Combine(engine, "whisper.dll")) && File.Exists(Path.Combine(engine, "ggml.dll")))
                 return directory.FullName;
         }
-        throw new FileNotFoundException("Native Whisper model or engine dependencies are missing beside the configured bridge.", bridgePath);
+        throw new FileNotFoundException("Native Whisper model or engine dependencies are missing beside the configured runtime.", configuredEnginePath);
     }
     private static async Task<T> WithTimeout<T>(
         Func<Task<T>> action,

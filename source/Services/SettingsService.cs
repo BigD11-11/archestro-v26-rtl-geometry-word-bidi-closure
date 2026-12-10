@@ -16,18 +16,20 @@ public sealed class SettingsService
             var existing = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(AppPaths.Settings), JsonOptions);
             if (existing is not null)
             {
-                var discovered = FindBuzz();
-                var bridgeReady = IsNativeBridge(discovered);
+                var discovered = AppPaths.IsV30Production
+                    ? FindPackagedNativeRuntime() ?? FindBuzz()
+                    : FindBuzz();
+                var selectedNative = SelectNativeRuntime(
+                    existing.BuzzExe, discovered, AppContext.BaseDirectory, AppPaths.IsV30Production);
+                var bridgeReady = IsNativeRuntime(discovered);
 
-                if (bridgeReady &&
-                    (string.IsNullOrWhiteSpace(existing.BuzzExe) ||
-                     !File.Exists(existing.BuzzExe) ||
-                     !IsNativeBridge(existing.BuzzExe)))
+                if (!string.Equals(existing.BuzzExe, selectedNative, StringComparison.OrdinalIgnoreCase) &&
+                    (bridgeReady || string.IsNullOrWhiteSpace(existing.BuzzExe) || !File.Exists(existing.BuzzExe)))
                 {
-                    existing.BuzzExe = discovered;
+                    existing.BuzzExe = selectedNative ?? string.Empty;
                 }
 
-                if (IsNativeBridge(existing.BuzzExe))
+                if (IsNativeRuntime(existing.BuzzExe))
                     existing.TranscriptionEngine = "native-whisper";
 
                 existing.Appearance =
@@ -46,7 +48,7 @@ public sealed class SettingsService
         var settings = new AppSettings
         {
             ObsPassword = Convert.ToBase64String(RandomNumberGenerator.GetBytes(24)),
-            BuzzExe = FindBuzz(),
+            BuzzExe = AppPaths.IsV30Production ? FindPackagedNativeRuntime() ?? FindBuzz() : FindBuzz(),
             FfmpegExe = FindExecutable("ffmpeg.exe")
         };
 
@@ -61,12 +63,38 @@ public sealed class SettingsService
         File.WriteAllText(AppPaths.Settings, JsonSerializer.Serialize(settings, JsonOptions));
     }
 
-    private static bool IsNativeBridge(string? path) =>
+    private static bool IsNativeRuntime(string? path) =>
         !string.IsNullOrWhiteSpace(path) &&
         File.Exists(path) &&
-        Path.GetFileName(path).Equals(
-            "ArchestroTranscriptionBridge.exe",
-            StringComparison.OrdinalIgnoreCase);
+        (Path.GetFileName(path).Equals("ArchestroTranscriptionBridge.exe", StringComparison.OrdinalIgnoreCase) ||
+         Path.GetFileName(path).Equals("whisper-cli.exe", StringComparison.OrdinalIgnoreCase));
+
+    internal static string? SelectNativeRuntime(
+        string? configuredPath,
+        string? discoveredPath,
+        string appBaseDirectory,
+        bool v30Production)
+    {
+        if (v30Production && IsNativeRuntime(discoveredPath) &&
+            AppPaths.IsWithinRoot(discoveredPath!, appBaseDirectory))
+            return discoveredPath;
+        if (IsNativeRuntime(configuredPath))
+            return configuredPath;
+        return discoveredPath;
+    }
+
+    private static string? FindPackagedNativeRuntime()
+    {
+        var appBase = AppContext.BaseDirectory;
+        var candidates = new[]
+        {
+            Path.Combine(appBase, "_runtime", "TranscriptionNative", "v1", "bridge_v2_active", "ArchestroTranscriptionBridge.exe"),
+            Path.Combine(appBase, "_runtime", "TranscriptionNative", "v1", "engine", "Release", "whisper-cli.exe"),
+            Path.Combine(appBase, "Runtime", "Transcription", "ArchestroTranscriptionBridge.exe"),
+            Path.Combine(appBase, "_runtime", "TranscriptionNative", "bridge", "ArchestroTranscriptionBridge.exe")
+        };
+        return candidates.FirstOrDefault(IsNativeRuntime);
+    }
 
     private static string FindBuzz()
     {
@@ -77,6 +105,7 @@ public sealed class SettingsService
         {
             environmentBridge ?? "",
             Path.Combine(appBase, "_runtime", "TranscriptionNative", "v1", "bridge_v2_active", "ArchestroTranscriptionBridge.exe"),
+            Path.Combine(appBase, "_runtime", "TranscriptionNative", "v1", "engine", "Release", "whisper-cli.exe"),
             Path.Combine(appBase, "Runtime", "Transcription", "ArchestroTranscriptionBridge.exe"),
             Path.Combine(appBase, "_runtime", "TranscriptionNative", "bridge", "ArchestroTranscriptionBridge.exe"),
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Buzz", "Buzz.exe"),

@@ -1,7 +1,18 @@
 # Archestro Meeting Vault — BUILDER_MANIFEST
 
-Status: **PARTIAL / NEEDS_RECOVERY** (backfilled from documented V30 accepted release; **not** a fresh reproducible build check).  
-Updated: 2026-12-09. Owner: MOHAMMED_PERSONAL_PROJECT. No source-code, runtime, build or device mutation.
+Status: **PARTIAL / NEEDS_RECOVERY** (accepted customer package is still not reconstructed; native Whisper upstream inputs are recovered and source integration/build is tested).
+Updated: 2026-12-10. Owner: MOHAMMED_PERSONAL_PROJECT.
+
+## 2026-12-10 — Native Whisper recovery and source integration (not a customer package)
+
+- Candidate runtime upstream: `ggml-org/whisper.cpp` release `v1.9.2`, Windows x64 `whisper-bin-x64.zip`, 8,194,445 B, publisher asset SHA-256 `49DCC16DE826F20BD53D44F947A1AE49DFA81F86CAD67A64D80820CB192D674A`. Official source and project license: MIT. `whisper-cli.exe` and `whisper.dll` are Authenticode `NotSigned`; no signed-binary claim is made.
+- Model input: `ggml-large-v3-turbo-q5_0.bin`, 574,041,195 B, measured SHA-256 `394221709CD5AD1F40C46E6031CA61BCE88931E6E088C188294C6D5A55FFA7E2`; model source revision `ggerganov/whisper.cpp@0b364b566045a405be7225ee1e415a073e04da77`. Upstream publishes SHA-1 `e050f7970618a659205450ad97eb95a18d69c9ee`; this is not the measured SHA-256. The upstream OpenAI Whisper license is MIT. Preserve both license texts and the complete release/source provenance in any eventual customer package.
+- Source support added on `codex/mv-v30-d-data-root-20261210`: recognize packaged `whisper-cli.exe`, resolve the colocated model/runtime, pass arguments without shell expansion, produce TXT/SRT, constrain threads and prevent the transcript from entering stdout, stderr or process logs. Existing `ArchestroTranscriptionBridge.exe` support remains.
+- V30 production settings select a native runtime only from the packaged app directory, so a saved V25 C bridge path is not reused by the D installation. The synthetic integration check proves this selection rule while confirming V25 preserves its configured bridge.
+- Tested on Lenovo with existing SDK 10.0.405 and restored exact project dependencies: Release/win-x64 `dotnet build --no-restore`, 0 errors / 12 existing warnings. Product-level synthetic no-egress whisper integration passed and wrote a sanitized receipt. The separate V30 D-root 15/15 pass is preserved unchanged.
+- Package recipe remains incomplete: accepted 90-file ZIP and per-entry manifest are absent; V30 Qwen input SHA/provenance is unknown; no physical USB was connected; no clean packaged first-run/restore was performed. `whisper-bin-x64.zip` lacks Authenticode signing, though its official release source, publisher SHA and MIT terms are recorded. Do not represent this candidate runtime as the accepted historical V30 payload or release.
+- V25 rollback: retain installed C runtime and original same-user profile/settings/DPAPI/data untouched. D archive proof covers data only. A synthetic 4-file app/profile/settings/opaque-protected-state restore fixture passed byte-exact comparison; actual DPAPI behavior and standalone full V25 rollback remain untested.
+- `QA_RUN_ID=MV-V30-NATIVE-RECOVERY-20261210-01`; one task-owned root `D:\ARCHESTRO_QA\MV_V30_NATIVE_RECOVERY_20261210` (7 GiB ceiling); teardown must be verified before claiming clean delivery.
 
 ## Product and accepted source
 

@@ -11,9 +11,10 @@ namespace Archestro.MeetingVault;
 
 public partial class App : Application
 {
-    protected override void OnStartup(StartupEventArgs e)
+    protected override async void OnStartup(StartupEventArgs e)
     {
         var dataRootSelfTest = e.Args.Contains("--data-root-contract-self-test", StringComparer.OrdinalIgnoreCase);
+        var nativeWhisperSelfTest = e.Args.Contains("--native-whisper-cli-self-test", StringComparer.OrdinalIgnoreCase);
         try
         {
             AppPaths.Initialize(e.Args);
@@ -47,6 +48,24 @@ public partial class App : Application
             {
                 Environment.ExitCode = 30;
                 var outputPath = Environment.GetEnvironmentVariable("ARCHESTRO_V30_DATA_ROOT_QA_OUTPUT");
+                if (!string.IsNullOrWhiteSpace(outputPath) && AppPaths.IsWithinRoot(outputPath, AppPaths.Root))
+                    File.WriteAllText(outputPath, System.Text.Json.JsonSerializer.Serialize(new { status = "FAIL", errorType = ex.GetType().Name, message = ex.Message }));
+            }
+            Shutdown(Environment.ExitCode);
+            return;
+        }
+
+        if (nativeWhisperSelfTest)
+        {
+            try
+            {
+                await NativeWhisperCliService.RunSyntheticSelfTestAsync();
+                Environment.ExitCode = 0;
+            }
+            catch (Exception ex)
+            {
+                Environment.ExitCode = 31;
+                var outputPath = Environment.GetEnvironmentVariable("ARCHESTRO_NATIVE_WHISPER_QA_OUTPUT");
                 if (!string.IsNullOrWhiteSpace(outputPath) && AppPaths.IsWithinRoot(outputPath, AppPaths.Root))
                     File.WriteAllText(outputPath, System.Text.Json.JsonSerializer.Serialize(new { status = "FAIL", errorType = ex.GetType().Name, message = ex.Message }));
             }
