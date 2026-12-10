@@ -48,7 +48,7 @@ public partial class App : Application
                 Environment.ExitCode = 30;
                 var outputPath = Environment.GetEnvironmentVariable("ARCHESTRO_V30_DATA_ROOT_QA_OUTPUT");
                 if (!string.IsNullOrWhiteSpace(outputPath) && AppPaths.IsWithinRoot(outputPath, AppPaths.Root))
-                    File.WriteAllText(outputPath, System.Text.Json.JsonSerializer.Serialize(new { status = "FAIL", errorType = ex.GetType().Name }));
+                    File.WriteAllText(outputPath, System.Text.Json.JsonSerializer.Serialize(new { status = "FAIL", errorType = ex.GetType().Name, message = ex.Message }));
             }
             Shutdown(Environment.ExitCode);
             return;

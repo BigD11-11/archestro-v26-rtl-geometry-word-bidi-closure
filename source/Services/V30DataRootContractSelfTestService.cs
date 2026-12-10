@@ -30,8 +30,11 @@ public static class V30DataRootContractSelfTestService
             ExpectFailure(() => AppPaths.ResolveRoot("V30", null, @"D:relative", false, documentsFixtureRoot, AppPaths.V30ProductionRoot)));
         Check("V30 wrong production drive/path fails closed", () =>
             ExpectFailure(() => AppPaths.ResolveRoot("V30", null, @"C:\MeetingVault", false, documentsFixtureRoot, AppPaths.V30ProductionRoot)));
-        Check("QA root requires explicit QA invocation", () =>
-            ExpectFailure(() => AppPaths.ResolveRoot("V30", Path.Combine(fixtureRoot, "qa"), AppPaths.V30ProductionRoot, false, documentsFixtureRoot, AppPaths.V30ProductionRoot)));
+        Check("Production invocation ignores a supplied QA root", () =>
+        {
+            var resolved = AppPaths.ResolveRoot("V30", Path.Combine(fixtureRoot, "qa"), AppPaths.V30ProductionRoot, false, documentsFixtureRoot, AppPaths.V30ProductionRoot);
+            Require(AppPaths.PathsEqual(resolved, AppPaths.V30ProductionRoot), "A QA root redirected production data.");
+        });
         Check("QA root is disjoint from production root", () =>
         {
             var qa = Path.Combine(fixtureRoot, "qa");
@@ -135,7 +138,8 @@ public static class V30DataRootContractSelfTestService
 
         void Check(string name, Action action)
         {
-            action();
+            try { action(); }
+            catch (Exception ex) { throw new InvalidDataException($"Contract check failed: {name}. {ex.Message}", ex); }
             checks.Add("PASS: " + name);
         }
     }
