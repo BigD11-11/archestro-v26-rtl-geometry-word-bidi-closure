@@ -8,6 +8,15 @@
 - Official whisper.cpp v1.9.2 executable and DLLs are Authenticode `NotSigned`; their publisher asset and model SHA-256 values are pinned in `BUILDER_MANIFEST.md`. Upstream licensing is MIT. This is provenance/integrity evidence, not a digital-signature assertion.
 - One synthetic byte-exact restore fixture covering app, settings and an opaque protected-state file passed (4 files). Actual V25 profile, settings and DPAPI were not read or tested. Keep C V25 and its profile/data untouched as rollback authority; D archive remains DATA ONLY.
 - The installed V25 Qwen CLI was invoked with a synthetic prompt, but did not exit in expected non-interactive mode; its process was stopped and the component result is `NOT_RUN/INCONCLUSIVE`. Do not repeat until a non-interactive runner is evidenced.
+
+## 2026-12-10 latest source/runtime follow-up
+
+- Current source head `fd0ac224ddd6c1f54d65390ad811eb72190e8855` adds native `whisper-cli.exe` support and V30 preference for the D-packaged engine. Lenovo Release/win-x64 build: 0 errors / 12 existing warnings. Synthetic no-egress app transcription: PASS (TXT/SRT; no synthetic transcript in stdout, stderr, or process log).
+- Qwen result is superseded: official Qwen3-4B Q4_K_M model matches the existing V25 file (2,497,280,256 bytes; SHA-256 `7485FE6F11AF29433BC51CAB58009521F205840F5B4AE3A32FA7F92E8534FDF5`; Apache-2.0); bounded synthetic `llama-cli --single-turn` is `COMPONENT_PASS_V25_RUNTIME`. This is not V30 package membership or V30 app integration.
+- Official Whisper inputs remain hash-pinned and MIT licensed; the downloaded official executable/DLLs are Authenticode `NotSigned`. Native app test is synthetic and English; Arabic native speech remains NOT_RUN.
+- QA run `MV-V30-NATIVE-RECOVERY-20261210-01`: one bounded root, 2,163 files / 1,945,906,048 logical bytes across the run; teardown verified root/parent absent, `QA_LEFTOVERS=0`, measured free-space increase 1,950,466,048 bytes. Four-file synthetic rollback fixture passed, but actual DPAPI/full profile rollback did not run.
+- Accepted 90-file V30 ZIP and per-entry manifest remain unrecovered; no removable USB volume is present, so no offline USB package/first-run exists. V30 remains uninstalled, D production data root absent, C V25 and owner data untouched. No legacy deletion occurred.
+- Current disposition: `PACKAGE_AND_WHOLE_APP_ROLLBACK_HOLD`; next exact action is obtain one authorized removable USB and verified full V25 app/profile recovery plus accepted V30 package/per-entry provenance before a single offline package and gated cutover packet.
 - No customer ZIP was recreated, no USB was connected, no V30 install or owner-data migration occurred. Package first-run, Qwen V30 provenance, Arabic native transcription, actual DPAPI recovery and operational cutover remain NOT_RUN/HOLD.
 - `QA_RUN_ID=MV-V30-NATIVE-RECOVERY-20261210-01`; one task-owned QA root; cleanup receipt and zero-leftover check are recorded in the product owner handoff. No owner data was accessed.
 

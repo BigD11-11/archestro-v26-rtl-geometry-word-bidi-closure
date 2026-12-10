@@ -13,6 +13,16 @@ The accepted V30 customer release remains immutable at source commit `17f159d627
 
 `CURRENT_PHASE=SOURCE_NATIVE_WHISPER_RECOVERY_COMPLETE__PACKAGE_AND_ROLLBACK_HOLD`; `SOURCE_SHA=6bc7a460a7a5f686a03a7e8d59abbb356426cafe` before this change; `PRODUCT_STATE=V25_INSTALLED_KEEP`; `V30_DEPLOYED=NO`; `BLOCKER=accepted V30 per-entry/Qwen provenance and physical USB absent; full independent V25 app/profile/DPAPI restore unproven`; `NEXT_EXACT_ACTION=obtain the accepted package or exact V30 Qwen manifest/provenance and an authorized USB target, then produce one offline package and run the prescribed synthetic first-run/restore acceptance; do not install or modify owner data`.
 
+## 2026-12-10 — Current continuation result (source commit fd0ac22; not deployed)
+
+The source branch now contains commit `fd0ac224ddd6c1f54d65390ad811eb72190e8855`. It adds `whisper-cli.exe` support and V30 preference for the D-packaged engine while preserving V25 configuration. Lenovo Release/win-x64 build passed (0 errors, 12 existing warnings); synthetic no-egress app transcription passed, producing TXT/SRT without transcript text in stdout/stderr/process log. Official whisper.cpp v1.9.2 native archive/model inputs are pinned and MIT licensed; Authenticode status is `NotSigned`.
+
+The existing V25 Qwen model exactly matches the official Qwen3-4B Q4_K_M file (2,497,280,256 bytes; SHA-256 `7485FE6F11AF29433BC51CAB58009521F205840F5B4AE3A32FA7F92E8534FDF5`, Apache-2.0). A synthetic local V25 CLI `--single-turn` component test passed. This does not establish V30 ZIP membership or V30 packaged app integration. No accepted V30 archive/per-entry manifest was recovered.
+
+QA `MV-V30-NATIVE-RECOVERY-20261210-01` used one bounded task-owned root and was cleaned and verified absent. Aggregate across its two test segments: 2,163 files / 1,945,906,048 logical bytes, `QA_LEFTOVERS=0`; measured D free-space increase 1,950,466,048 bytes. The four-file synthetic rollback fixture passed byte-exact restore, but actual DPAPI and full owner-profile rollback remain unproven. Current V25 on C and owner data were untouched. No removable USB volume was present; no package/USB first-run, V30 installation, data migration or legacy deletion occurred.
+
+`CURRENT_PHASE=PACKAGE_AND_WHOLE_APP_ROLLBACK_HOLD`; `SOURCE_SHA=fd0ac224ddd6c1f54d65390ad811eb72190e8855`; `V25=INSTALLED_C_KEEP`; `V30=NOT_INSTALLED`; `D_PRODUCTION_DATA_ROOT=ABSENT`; `ACCEPTED_V30_ZIP=NOT_RECOVERED`; `USB=NOT_PRESENT`; `V25_FULL_APP_PROFILE_DPAPI_ROLLBACK=UNPROVEN`; `QA_TEMP_CLEANUP=PASS_VERIFIED_ABSENT`; `QA_LEFTOVERS=0`; `QA_RECLAIMED_BYTES=1945906048`; `NEXT_EXACT_ACTION=attach one authorized removable USB, then prepare a single offline-package and recovery acceptance using exact pinned native/model inputs and verified dependency provenance; do not install/cut over until the owner approval gate.`
+
 The V30 / Customer 1.2.0 implementation, clean package, owner upgrade, and QA are complete on branch `codex/v30-full-closeout`.
 
 - Product source commit: `17f159d627df18c38b60f83cdf79d0a8b17f34d9`.
