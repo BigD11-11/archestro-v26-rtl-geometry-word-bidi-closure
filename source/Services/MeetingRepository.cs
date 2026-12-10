@@ -124,6 +124,8 @@ public sealed class MeetingRepository
 
     public void Upsert(MeetingRecord m, string transcriptText = "")
     {
+        if (AppPaths.IsV30Production)
+            V30DataRootAuthorityService.ValidateMeetingPaths(m);
         using var c = new SqliteConnection(_connectionString);
         c.Open();
         using var tx = c.BeginTransaction();

@@ -13,7 +13,47 @@ public partial class App : Application
 {
     protected override void OnStartup(StartupEventArgs e)
     {
-        AppPaths.Ensure();
+        var dataRootSelfTest = e.Args.Contains("--data-root-contract-self-test", StringComparer.OrdinalIgnoreCase);
+        try
+        {
+            AppPaths.Initialize(e.Args);
+            AppPaths.Ensure();
+            if (AppPaths.IsV30Production)
+                V30DataRootAuthorityService.Validate();
+        }
+        catch (Exception)
+        {
+            MessageBox.Show(
+                "Archestro Meeting Vault startup is blocked because the selected V30 data authority is missing or invalid. No fallback data root was selected.",
+                "Archestro Meeting Vault — data authority check failed",
+                MessageBoxButton.OK,
+                MessageBoxImage.Error);
+            Environment.ExitCode = 20;
+            Shutdown(20);
+            return;
+        }
+
+        if (dataRootSelfTest)
+        {
+            try
+            {
+                var outputPath = Environment.GetEnvironmentVariable("ARCHESTRO_V30_DATA_ROOT_QA_OUTPUT");
+                if (string.IsNullOrWhiteSpace(outputPath) || !AppPaths.IsWithinRoot(outputPath, AppPaths.Root))
+                    throw new InvalidOperationException("A task-owned QA output path within ARCHESTRO_QA_DATA_ROOT is required.");
+                V30DataRootContractSelfTestService.Run(AppPaths.Root, outputPath);
+                Environment.ExitCode = 0;
+            }
+            catch (Exception ex)
+            {
+                Environment.ExitCode = 30;
+                var outputPath = Environment.GetEnvironmentVariable("ARCHESTRO_V30_DATA_ROOT_QA_OUTPUT");
+                if (!string.IsNullOrWhiteSpace(outputPath) && AppPaths.IsWithinRoot(outputPath, AppPaths.Root))
+                    File.WriteAllText(outputPath, System.Text.Json.JsonSerializer.Serialize(new { status = "FAIL", errorType = ex.GetType().Name }));
+            }
+            Shutdown(Environment.ExitCode);
+            return;
+        }
+
         AppearanceService.Configure("System", "English");
 
         DispatcherUnhandledException += (_, args) =>

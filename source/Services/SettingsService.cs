@@ -54,8 +54,12 @@ public sealed class SettingsService
         return settings;
     }
 
-    public void Save(AppSettings settings) =>
+    public void Save(AppSettings settings)
+    {
+        if (AppPaths.IsV30Production)
+            V30DataRootAuthorityService.ValidateSettingsPaths(settings);
         File.WriteAllText(AppPaths.Settings, JsonSerializer.Serialize(settings, JsonOptions));
+    }
 
     private static bool IsNativeBridge(string? path) =>
         !string.IsNullOrWhiteSpace(path) &&
