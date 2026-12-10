@@ -1,5 +1,15 @@
 # Archestro Meeting Vault — BUILDER_MANIFEST
 
+## 2026-12-10 — Phase 1 customer-safe USB closeout checkpoint
+
+Owner-directed Phase 1 was bounded to distribution safety and acceptance evidence; Phase 2 install and Phase 3 historic cleanup are explicitly NOT_STARTED. The R1 candidate remains at Lenovo `D:\ARCHESTRO_BACKUPS\MEETING_VAULT\V30_RECONSTRUCTED_R1_2026-12-10.zip`, 3,189,744,884 bytes, SHA-256 `E5959CAE83A18F7E6C561297A353F0E95F38263FD0FDAE45E3FD6E7010B17783`. The existing archive integrity/privacy/CRC/empty-first-run receipts are reused without rerunning; `USB_READY_INTERNAL=PASS`, but `USB_SAFE_CUSTOMER=HOLD` and `CUSTOMER_RELEASE=HOLD`.
+
+Legal gate remains unresolved: included FFmpeg is a static LGPL build. The existing release/build-info identifies FFmpeg `N-129650-g2b5f17425f`, BtbN release commit `451e14d`, and publisher asset SHA-256 `358467820200295C208E2C58C42F8ABB810B998FD794FC80AC41350BB865D048`; this does not supply the exact corresponding-source/relink materials, complete external-library source/license inventory, required notices/source offer, or qualified compliance review. No legal equivalence is inferred. Required next action for customer safety is an exact-source/relink compliance package with qualified review, or a same-feature LGPL shared-build replacement with all dependencies/notices and focused parity acceptance; do not omit FFmpeg features.
+
+Acceptance gap: actual WPF screenshot/visual and Arabic RTL review are `HOLD_NOT_OBSERVED` because no interactive Lenovo desktop session is exposed to this WORK session. Arabic Whisper is `NOT_RUN_NO_APPROVED_LOCAL_ARABIC_AUDIO_FIXTURE`; Lenovo has no installed Arabic SAPI voice and no cloud audio was used. Existing synthetic Whisper TXT/SRT, Qwen, package checks and clean first-run remain PASS and were not repeated. No new QA artifacts: `QA_RUN_ID=NONE`; `QA_TEMP_ROOT=NONE`; `QA_LEFTOVERS=0` (last verified cleanup); `QA_RECLAIMED_BYTES=0` this checkpoint.
+
+State: `PHASE_1=EVIDENCE_CLOSED_WITH_DISTRIBUTION_HOLD`; `PHASE_2_INSTALL=NOT_STARTED`; `PHASE_3_HISTORIC_CLEANUP=NOT_STARTED`; `V30_INSTALLED=NO`; `C_V25_AND_OWNER_DATA=UNTOUCHED`; `USB_WRITE=NOT_AUTHORIZED`; `LEGACY_DELETE_READY=NONE`. This is a status checkpoint, not a release claim.
+
 Status: **RECONSTRUCTED CANDIDATE BUILT AND TESTED / RELEASE HOLD** (historical accepted customer ZIP was not reproduced; candidate is not approved for public/customer redistribution pending LGPL source/relink review).
 Updated: 2026-12-10. Owner: MOHAMMED_PERSONAL_PROJECT.
 
