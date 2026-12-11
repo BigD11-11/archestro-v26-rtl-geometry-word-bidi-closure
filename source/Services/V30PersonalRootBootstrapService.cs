@@ -64,7 +64,8 @@ public static class V30PersonalRootBootstrapService
 
             var databasePath = Path.Combine(stagingRoot, "System", "meeting-vault.db");
             _ = new MeetingRepository(databasePath, skipPathInitialization: true);
-            using (var connection = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = databasePath }.ToString()))
+            using (var connection = new SqliteConnection(new SqliteConnectionStringBuilder
+                   { DataSource = databasePath, Pooling = false }.ToString()))
             {
                 connection.Open();
                 using var command = connection.CreateCommand();
@@ -81,6 +82,9 @@ public static class V30PersonalRootBootstrapService
             };
             File.WriteAllText(Path.Combine(stagingRoot, AppPaths.V30CutoverMarkerName),
                 JsonSerializer.Serialize(marker, new JsonSerializerOptions { WriteIndented = true }));
+
+            // MeetingRepository's disposed connections may still be retained by SQLite pooling.
+            SqliteConnection.ClearAllPools();
 
             // Same-volume directory rename publishes the fully prepared authority atomically.
             Directory.Move(stagingRoot, root);
