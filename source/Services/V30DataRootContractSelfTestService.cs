@@ -125,6 +125,58 @@ public static class V30DataRootContractSelfTestService
             }
             catch (InvalidDataException ex) when (ex.Message.Contains("reparse", StringComparison.OrdinalIgnoreCase)) { }
         });
+        Check("Personal bootstrap initializes a fresh synthetic root and validates its authority", () =>
+        {
+            var bootstrapRoot = Path.Combine(fixtureRoot, "bootstrap-fresh");
+            var receipt = V30PersonalRootBootstrapService.InitializeSynthetic("V30", "1.2.0", bootstrapRoot, bootstrapRoot);
+            Require(receipt.Status == "PASS" && Directory.Exists(Path.Combine(bootstrapRoot, "Meetings")), "Bootstrap receipt or folders are missing.");
+            AppPaths.ValidatePreparedV30Root(bootstrapRoot, bootstrapRoot);
+            V30DataRootAuthorityService.ValidateSettingsPaths(Path.Combine(bootstrapRoot, "System", "settings.json"), bootstrapRoot);
+            V30DataRootAuthorityService.ValidateDatabaseAuthority(Path.Combine(bootstrapRoot, "System", "meeting-vault.db"), bootstrapRoot,
+                Path.Combine(fixtureRoot, "legacy-owner-data"), Path.Combine(fixtureRoot, "legacy-v25-runtime"));
+        });
+        Check("Personal bootstrap rerun refuses and preserves existing authority", () =>
+        {
+            var bootstrapRoot = Path.Combine(fixtureRoot, "bootstrap-fresh");
+            var marker = Path.Combine(bootstrapRoot, AppPaths.V30CutoverMarkerName);
+            var before = File.ReadAllBytes(marker);
+            ExpectFailure(() => V30PersonalRootBootstrapService.InitializeSynthetic("V30", "1.2.0", bootstrapRoot, bootstrapRoot));
+            Require(before.SequenceEqual(File.ReadAllBytes(marker)), "Rerun changed existing authority marker.");
+        });
+        Check("Personal bootstrap rejects wrong target and non-V30 build", () =>
+        {
+            var root = Path.Combine(fixtureRoot, "bootstrap-wrong");
+            ExpectFailure(() => V30PersonalRootBootstrapService.InitializeSynthetic("V30", "1.2.0", root, Path.Combine(fixtureRoot, "approved")));
+            ExpectFailure(() => V30PersonalRootBootstrapService.InitializeSynthetic("V25", "1.2.0", root, root));
+            Require(!Directory.Exists(root), "Rejected bootstrap created a root.");
+        });
+        Check("Personal bootstrap refuses nonempty roots without modifying them", () =>
+        {
+            var root = Path.Combine(fixtureRoot, "bootstrap-nonempty");
+            Directory.CreateDirectory(root);
+            var sentinel = Path.Combine(root, "sentinel");
+            File.WriteAllText(sentinel, "synthetic");
+            ExpectFailure(() => V30PersonalRootBootstrapService.InitializeSynthetic("V30", "1.2.0", root, root));
+            Require(File.ReadAllText(sentinel) == "synthetic", "Nonempty target changed.");
+        });
+        Check("Personal bootstrap rejects reparse targets and leaves their target untouched", () =>
+        {
+            var actual = Path.Combine(fixtureRoot, "bootstrap-link-target");
+            var link = Path.Combine(fixtureRoot, "bootstrap-link");
+            Directory.CreateDirectory(actual);
+            CreateDirectoryLink(link, actual);
+            ExpectFailure(() => V30PersonalRootBootstrapService.InitializeSynthetic("V30", "1.2.0", link, link));
+            Require(!File.Exists(Path.Combine(actual, "System", "settings.json")), "Reparse target was modified.");
+        });
+        Check("Personal bootstrap keeps protected legacy fixture unchanged", () =>
+        {
+            var legacy = Path.Combine(fixtureRoot, "legacy-owner-data");
+            Directory.CreateDirectory(legacy);
+            var sentinel = Path.Combine(legacy, "keep.txt");
+            File.WriteAllText(sentinel, "protected synthetic fixture");
+            _ = V30PersonalRootBootstrapService.InitializeSynthetic("V30", "1.2.0", Path.Combine(fixtureRoot, "bootstrap-legacy-check"), Path.Combine(fixtureRoot, "bootstrap-legacy-check"));
+            Require(File.ReadAllText(sentinel) == "protected synthetic fixture", "Protected legacy fixture changed.");
+        });
 
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(outputPath))!);
         File.WriteAllText(outputPath, JsonSerializer.Serialize(new

@@ -13,6 +13,23 @@ public partial class App : Application
 {
     protected override async void OnStartup(StartupEventArgs e)
     {
+        if (e.Args.Contains("--initialize-v30-personal-root", StringComparer.OrdinalIgnoreCase))
+        {
+            try
+            {
+                var receipt = V30PersonalRootBootstrapService.Initialize();
+                Console.WriteLine(JsonSerializer.Serialize(receipt));
+                Environment.ExitCode = 0;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(JsonSerializer.Serialize(new { status = "FAIL", errorType = ex.GetType().Name }));
+                Environment.ExitCode = 40;
+            }
+            Shutdown(Environment.ExitCode);
+            return;
+        }
+
         var dataRootSelfTest = e.Args.Contains("--data-root-contract-self-test", StringComparer.OrdinalIgnoreCase);
         var nativeWhisperSelfTest = e.Args.Contains("--native-whisper-cli-self-test", StringComparer.OrdinalIgnoreCase);
         try

@@ -8,6 +8,18 @@ public sealed class SettingsService
 {
     private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
 
+    internal static string SerializePersonalBootstrapDefaults()
+    {
+        var settings = new AppSettings
+        {
+            ProcessingMode = "Offline", TranscriptionProvider = "Local", InboxPath = "",
+            BuzzExe = "", FfmpegExe = "", DirectWhisperPythonExe = "", DirectWhisperWorkerPath = "",
+            DirectWhisperModelPath = "", FasterWhisperWorkerPath = "", FasterWhisperModelPath = "", ObsPassword = ""
+        };
+        V30DataRootAuthorityService.ValidateSettingsPaths(settings);
+        return JsonSerializer.Serialize(settings, JsonOptions);
+    }
+
     public AppSettings LoadOrDiscover()
     {
         AppPaths.Ensure();

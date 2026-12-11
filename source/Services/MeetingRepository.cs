@@ -6,10 +6,11 @@ namespace Archestro.MeetingVault.Services;
 public sealed class MeetingRepository
 {
     private readonly string _connectionString;
+    public MeetingRepository(string? databasePath = null) : this(databasePath, false) { }
 
-    public MeetingRepository(string? databasePath = null)
+    internal MeetingRepository(string? databasePath, bool skipPathInitialization)
     {
-        AppPaths.Ensure();
+        if (!skipPathInitialization) AppPaths.Ensure();
         var db = databasePath ?? AppPaths.Database;
         Directory.CreateDirectory(Path.GetDirectoryName(db)!);
         _connectionString = $"Data Source={db}";
